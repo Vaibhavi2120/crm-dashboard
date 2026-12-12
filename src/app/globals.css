@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f5f7fa;
+  --foreground: #1e293b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* custom shadows: shadow-card, shadow-lift, shadow-glow, shadow-glow-lg */
+@theme {
+  --shadow-card: 0 1px 2px rgba(16, 36, 58, 0.06), 0 2px 8px -2px rgba(16, 36, 58, 0.08);
+  --shadow-lift: 0 18px 36px -14px rgba(16, 36, 58, 0.38), 0 6px 14px -6px rgba(16, 36, 58, 0.16);
+  --shadow-glow: 0 6px 16px -6px rgba(52, 126, 155, 0.55);
+  --shadow-glow-lg: 0 12px 26px -8px rgba(52, 126, 155, 0.65);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
